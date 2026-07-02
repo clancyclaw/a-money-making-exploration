@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Working Map｜14 天，收到第一筆陌生人的錢</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef; --paper:#fffdf8; --ink:#3d3229; --ink-soft:#6f6156;
+    --rose:#c26d5c; --rose-deep:#a4503f; --gold:#c9a35c; --line:#e8dfd2;
+    --green:#5e7d5a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);line-height:1.9;font-weight:300}
+  h1,h2,h3,h4,.serif{font-family:'Noto Serif TC',serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header{padding:80px 0 56px;text-align:center;border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse 60% 60% at 50% 0%, rgba(201,163,92,.10), transparent)}
+  .eyebrow{letter-spacing:.35em;font-size:.75rem;color:var(--gold);margin-bottom:20px;font-weight:500}
+  header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:600;line-height:1.6}
+  header h1 em{font-style:normal;color:var(--rose)}
+  header p{margin-top:18px;color:var(--ink-soft);font-size:.98rem;max-width:34em;margin-left:auto;margin-right:auto}
+  .progress-wrap{margin:34px auto 0;max-width:420px}
+  .progress-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--rose));border-radius:99px;transition:width .4s ease}
+  .progress-label{font-size:.8rem;color:var(--ink-soft);margin-top:8px;letter-spacing:.1em}
+
+  /* mission card */
+  .mission{
+    background:var(--ink);color:#efe8de;border-radius:16px;margin:48px auto 0;
+    padding:36px 34px;max-width:640px;text-align:center;
+  }
+  .mission h3{color:var(--gold);letter-spacing:.2em;font-size:.85rem;font-weight:500}
+  .mission p.big{font-family:'Noto Serif TC',serif;font-size:1.35rem;margin-top:14px;line-height:2}
+  .mission p.small{font-size:.85rem;color:#bdb2a5;margin-top:14px}
+
+  /* rules */
+  .rules{padding:56px 0 8px}
+  .rule-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:28px}
+  .rule{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--rose);border-radius:10px;padding:20px 20px}
+  .rule h4{font-size:.95rem;letter-spacing:.06em;font-weight:600}
+  .rule p{font-size:.85rem;color:var(--ink-soft);margin-top:8px;line-height:1.8}
+
+  /* phase */
+  .phase{padding:56px 0 10px}
+  .phase-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+  .phase-num{font-family:'Noto Serif TC',serif;font-size:2.4rem;color:var(--gold);font-weight:500;line-height:1}
+  .phase-head h2{font-size:1.35rem;font-weight:600;letter-spacing:.06em}
+  .phase-head .days{margin-left:auto;font-size:.8rem;color:var(--ink-soft);letter-spacing:.12em;white-space:nowrap}
+  .phase-goal{margin-top:16px;font-size:.92rem;color:var(--ink-soft)}
+  .phase-goal b{color:var(--rose);font-weight:500}
+
+  /* quest */
+  .quest{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:22px;padding:26px 26px}
+  .quest h3{font-size:1.05rem;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+  .quest h3 .qtag{font-size:.7rem;color:#fff;background:var(--gold);border-radius:99px;padding:2px 10px;letter-spacing:.1em;font-family:'Noto Sans TC',sans-serif;font-weight:400}
+  .quest .why{font-size:.86rem;color:var(--ink-soft);margin-top:8px;padding-left:2px;font-style:normal}
+  .quest .why::before{content:"為什麼：";color:var(--gold)}
+  .checklist{list-style:none;margin-top:16px}
+  .checklist li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:.94rem;display:flex;gap:12px;align-items:flex-start}
+  .checklist li:last-child{border-bottom:none}
+  .checklist input[type=checkbox]{
+    appearance:none;width:20px;height:20px;min-width:20px;border:1.5px solid var(--gold);
+    border-radius:6px;margin-top:5px;cursor:pointer;position:relative;background:#fff;
+  }
+  .checklist input[type=checkbox]:checked{background:var(--rose);border-color:var(--rose)}
+  .checklist input[type=checkbox]:checked::after{
+    content:"✓";color:#fff;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.8rem;
+  }
+  .checklist input:checked + label{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(194,109,92,.5)}
+  .checklist label{cursor:pointer;flex:1}
+  .checklist label small{display:block;color:var(--ink-soft);font-size:.82rem;margin-top:2px}
+
+  /* script box */
+  .script{
+    background:var(--cream);border:1px dashed var(--gold);border-radius:10px;
+    padding:20px 22px;margin-top:16px;font-size:.9rem;
+  }
+  .script h5{font-size:.78rem;letter-spacing:.2em;color:var(--gold);font-weight:500;margin-bottom:10px;font-family:'Noto Sans TC',sans-serif}
+  .script p{font-family:'Noto Serif TC',serif;line-height:2;color:var(--ink)}
+  .script .note{font-family:'Noto Sans TC',sans-serif;font-size:.8rem;color:var(--ink-soft);margin-top:10px}
+
+  /* decision */
+  .decision{background:#f4efe4;border-radius:12px;padding:24px 26px;margin-top:22px;border:1px solid var(--gold)}
+  .decision h4{font-size:.95rem;letter-spacing:.08em;color:var(--rose-deep)}
+  .decision p{font-size:.9rem;color:var(--ink-soft);margin-top:8px}
+
+  /* stuck cards */
+  .stuck{padding:64px 0}
+  .stuck-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
+  .stuck-card{background:var(--ink);color:#efe8de;border-radius:12px;padding:26px 24px}
+  .stuck-card h4{color:var(--gold);font-size:.95rem;letter-spacing:.05em;line-height:1.7}
+  .stuck-card p{font-size:.86rem;color:#d8cec2;margin-top:12px;line-height:1.9}
+
+  .finish{padding:70px 0 90px;text-align:center}
+  .finish h2{font-size:1.5rem;font-weight:600;line-height:2}
+  .finish p{color:var(--ink-soft);margin-top:14px;font-size:.95rem}
+  .sec-title{font-size:1.4rem;font-weight:600;letter-spacing:.08em}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;font-size:.8rem;color:var(--ink-soft)}
+  @media(max-width:600px){.phase-head{flex-wrap:wrap}.phase-head .days{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Clancy's Working Map</div>
+    <h1>14 天，收到<em>第一筆陌生人付的錢</em></h1>
+    <p>這不是計畫書，是引導卡。一次只看一關，做完打勾。你唯一的敵人是「想把系統先建好」。</p>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+      <div class="progress-label"><span id="done">0</span> / <span id="total">0</span> 完成</div>
+    </div>
+    <div class="mission">
+      <h3>唯一任務 THE ONLY MISSION</h3>
+      <p class="big">14 天內，讓一個「不是為了給你面子」的人，<br>為一首歌付錢。</p>
+      <p class="small">金額不重要。NT$3,900 或 NT$390 都算贏。出貨數從 0 → 1，就是你 97 個點子裡最大的一次升級。</p>
+    </div>
+  </div>
+</header>
+
+<!-- 規則 -->
+<section class="rules">
+  <div class="wrap">
+    <h2 class="sec-title">🎴 開局規則（違反任何一條 = 重讀這頁）</h2>
+    <div class="rule-cards">
+      <div class="rule"><h4>① 先賣，再做</h4><p>你只需要 1 個 demo 就能開賣。不要等「作品集」，第一批客人買的是你這個人。</p></div>
+      <div class="rule"><h4>② 禁止蓋系統</h4><p>這 14 天不碰 openclaw、不建 dashboard、不做評分表。工具已經夠了：表單 + IG + 轉帳。</p></div>
+      <div class="rule"><h4>③ 醜比完美快</h4><p>demo 60 分就能給人聽。你的品味（2,605 小時的耳朵）是品管，不是產線。</p></div>
+      <div class="rule"><h4>④ 你是導演，不是樂手</h4><p>你沒寫過歌，沒關係——你的工作是「聽懂故事 + 決定味道 + 找人/找工具做出來」。製作人本來就是這樣工作的。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 1 -->
+<section class="phase">
+  <div class="wrap">
+    <div class="phase-head">
+      <div class="phase-num">壹</div>
+      <h2>定裝 — 決定你怎麼「生產」一首歌</h2>
+      <div class="days">DAY 1–2</div>
+    </div>
+    <p class="phase-goal">通關條件：<b>寫出一條「生產線」——誰（或什麼工具）負責哪一段，你自己能在 7 天內交出一首歌。</b></p>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 1</span>盤點你的軍火庫（60 分鐘，計時）</h3>
+      <p class="why">你說你有「很多資源跟朋友」。模糊的資源 = 沒有資源。寫下名字才算數。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">列出 3–5 個會做音樂的朋友<small>每個人旁邊寫：擅長什麼（寫詞／作曲／編曲／唱／混音）、跟你交情多深、可能怎麼合作（拆帳？一次性費用？人情+掛名？）</small></label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">誠實寫下你自己能做的部分<small>例如：trumpet 演奏、聽故事寫成歌詞初稿、曲風判斷與品管、跟客人溝通。這些不少了。</small></label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">測一輪 AI 產線：用 Suno / Udio 丟一段假故事生 3 個版本<small>目的不是用它交件，是知道「AI 打底 + 真人修」這條路能到幾分。60 分鐘內做完，不准調參數調到天黑。</small></label></li>
+      </ul>
+    </div>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 2</span>選一條生產線（30 分鐘，選完不准反悔）</h3>
+      <p class="why">三條路都能走，但 14 天內只能走一條。選「最快能交件」的，不是「最理想」的。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c4"><label for="c4">路線 A：朋友主力製作，你當製作人＋窗口（拆帳，例：你 4 製作 6）</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">路線 B：AI 打底（旋律＋編曲），你寫詞＋加 trumpet＋修到有人味</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">路線 C：混合——AI 出 3 版草稿，朋友挑一版重製人聲/樂器</label></li>
+      </ul>
+      <div class="decision">
+        <h4>⚖️ 決策卡</h4>
+        <p>10 分鐘內選不出來 → 直接選 C。它風險最低：AI 保證你交得出東西，朋友保證它有溫度。<br>誠實條款：如果用了 AI 打底，定位就寫「真人音樂人監製」，別寫「純手工」。溫度來自你聽懂故事，不是來自隱瞞工具。</p>
+      </div>
+    </div>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 3</span>跟關鍵隊友開口（今天就傳，不用等想好）</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c7"><label for="c7">傳訊息給名單上最可能答應的那 1 個朋友</label></li>
+      </ul>
+      <div class="script">
+        <h5>✉️ 開口腳本（照抄可用）</h5>
+        <p>「欸我要做一個小實驗：幫情侶把他們的故事寫成客製的歌，當禮物賣。我來接案、聽故事、寫詞跟品管，想找你負責〔編曲／人聲〕。前三單收入我們〔六四／五五〕拆。兩週內會有第一單，一單大概〔90秒／3分鐘〕的量。有興趣嗎？先不用承諾長期，就試三單。」</p>
+        <p class="note">重點：講清楚分工、拆帳、只試三單。降低對方的承諾成本，答應率會高很多。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 2 -->
+<section class="phase">
+  <div class="wrap">
+    <div class="phase-head">
+      <div class="phase-num">貳</div>
+      <h2>第 0 號作品 — 做一個會起雞皮疙瘩的 demo</h2>
+      <div class="days">DAY 3–5</div>
+    </div>
+    <p class="phase-goal">通關條件：<b>一首 60–90 秒、關於一對「真實情侶」的歌，對方聽完願意讓你公開當 sample。</b></p>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 4</span>找到你的 0 號客戶（免費，但要換東西）</h3>
+      <p class="why">用真故事寫的歌，跟用假故事寫的完全是兩種東西。而且這位朋友會變成你第一個見證人。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c8"><label for="c8">從朋友裡挑一對感情好的情侶（或你自己的感情經驗、甚至爸媽的故事）</label></li>
+        <li><input type="checkbox" id="c9"><label for="c9">跟其中一方做 20 分鐘的「故事訪談」，錄音<small>問：怎麼認識的？最近一次覺得「還好有他」是什麼時候？有沒有一句一直沒說出口的話？</small></label></li>
+        <li><input type="checkbox" id="c10"><label for="c10">談好交換條件：免費寫歌 → 換公開授權當 sample ＋ 一段真實感想</label></li>
+      </ul>
+      <div class="script">
+        <h5>✉️ 邀請腳本</h5>
+        <p>「我在做一個新東西：把情侶的故事寫成客製的歌。想找你們當第一組——完全免費，你只要跟我聊 20 分鐘你們的故事。條件是：如果你們喜歡成品，讓我放在網站上當範例，然後給我一句真心話感想。不喜歡的話就當作沒發生 😂」</p>
+      </div>
+    </div>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 5</span>三天內做完（每天最多 2 小時，計時器打開）</h3>
+      <p class="why">給自己無限時間 = 做不完。你日記裡自己寫過「時間有限制的狀況下，自己也會比較有衝勁」。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c11"><label for="c11">Day 3：從訪談錄音裡撈出 3 個具體畫面 + 1 句核心的話 → 寫成歌詞初稿</label></li>
+        <li><input type="checkbox" id="c12"><label for="c12">Day 4：跑你選的生產線，做出 2 個版本</label></li>
+        <li><input type="checkbox" id="c13"><label for="c13">Day 5：用你的耳朵挑一版、修細節 → 傳給 0 號客戶聽</label></li>
+        <li><input type="checkbox" id="c14"><label for="c14">拿到對方的反應（最好是語音或錄影——那個「哇」的瞬間就是你最強的行銷素材）</label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 3 -->
+<section class="phase">
+  <div class="wrap">
+    <div class="phase-head">
+      <div class="phase-num">參</div>
+      <h2>開店 — 半天上線，不准裝修</h2>
+      <div class="days">DAY 6–7</div>
+    </div>
+    <p class="phase-goal">通關條件：<b>陌生人點一個連結，就能看懂、聽到 sample、下訂、付訂金。</b></p>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 6</span>把 landing page 上線（它已經做好了，在你這個資料夾裡）</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c15"><label for="c15">把 landing-page.html 裡的【佔位符】全部換掉：表單連結、IG、LINE</label></li>
+        <li><input type="checkbox" id="c16"><label for="c16">放上 0 號作品的 30 秒試聽片段</label></li>
+        <li><input type="checkbox" id="c17"><label for="c17">部署（Netlify Drop 拖進去就好，10 分鐘）＋ 買不買網域都行，先不買</label></li>
+      </ul>
+    </div>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 7</span>故事問卷 + 收款（90 分鐘內做完）</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c18"><label for="c18">開一個 Google Form / Tally，題目照下面抄</label></li>
+        <li><input type="checkbox" id="c19"><label for="c19">決定收款方式：台灣→銀行轉帳/LINE Pay；海外→PayPal.me 連結。訂金 50%。</label></li>
+      </ul>
+      <div class="script">
+        <h5>📋 故事問卷題目（直接複製）</h5>
+        <p>1. 這首歌是送給誰的？你們是什麼關係、在一起多久了？<br>
+        2. 你們怎麼認識的？講那天的細節：地點、天氣、第一印象。<br>
+        3. 說一個只有你們兩個懂的小事（口頭禪、綽號、固定的儀式）。<br>
+        4. 最近一次你心裡想「還好有 TA」，是什麼時候？<br>
+        5. 有沒有一句你一直想說、但說不太出口的話？<br>
+        6. 想要什麼感覺的歌？貼 1–2 首參考歌曲連結。<br>
+        7. 什麼日子要用到這首歌？（我們依此排交期）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 4 -->
+<section class="phase">
+  <div class="wrap">
+    <div class="phase-head">
+      <div class="phase-num">肆</div>
+      <h2>找到前三筆錢 — 這是本圖最重要的一關</h2>
+      <div class="days">DAY 8–12</div>
+    </div>
+    <p class="phase-goal">通關條件：<b>3 筆訂金入帳（至少 1 筆來自非熟人）。</b>做不到 3 筆，1 筆也算通關——出貨數 0 → 1 才是任務。</p>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 8</span>名單法：列 30 個人（45 分鐘）</h3>
+      <p class="why">第一批生意永遠來自「溫流量」。你不是在騷擾朋友，你是在給他們一個「送出這輩子最難忘禮物」的機會。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c20"><label for="c20">列 30 個名字：有穩定交往對象的朋友、快到紀念日的、剛求婚/新婚的、遠距離的、還有「認識很多情侶的社交節點朋友」</label></li>
+        <li><input type="checkbox" id="c21"><label for="c21">每天私訊 6 個人，連續 5 天（傳完打勾，已讀不回也算完成）</label></li>
+      </ul>
+      <div class="script">
+        <h5>✉️ 私訊腳本（一對一，不要群發感）</h5>
+        <p>「我最近開始做一件事：幫情侶把他們的故事寫成客製的歌。剛完成第一首，你聽 30 秒 →〔連結〕。想到你跟〔對方名字〕—— 你們〔紀念日／某個故事〕好像快到了？創始期前 5 組是 NT$3,900（之後恢復 5,800）。就算不需要也沒關係，幫我聽聽感想 🙏」</p>
+        <p class="note">結尾那句是關鍵：給對方台階，回覆率翻倍，而每一個回覆都是市場情報。</p>
+      </div>
+    </div>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 9</span>公開流量：Threads / IG（每天 20 分鐘，不准滑）</h3>
+      <p class="why">你一天滑那麼多 Threads，你比誰都清楚那裡的情感內容多會爆。這次你是發的人。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c22"><label for="c22">發文 1：0 號作品的幕後故事——「朋友跟我說了一句他一直沒跟女友說出口的話，我把它寫成了歌」＋試聽</label></li>
+        <li><input type="checkbox" id="c23"><label for="c23">發文 2：0 號客戶聽到歌的反應（那段語音/錄影）</label></li>
+        <li><input type="checkbox" id="c24"><label for="c24">發文 3：開放接單貼文——「這個月接 5 組」＋連結</label></li>
+        <li><input type="checkbox" id="c25"><label for="c25">每則貼文下面，親自回每一條留言</label></li>
+      </ul>
+    </div>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 10</span>每晚 5 分鐘戰報（寫在日記裡就好）</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c26"><label for="c26">記三個數字：今天觸及幾個人／幾個人回覆／幾筆訂金。其他一律不記。</label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 5 -->
+<section class="phase">
+  <div class="wrap">
+    <div class="phase-head">
+      <div class="phase-num">伍</div>
+      <h2>交付與判決</h2>
+      <div class="days">DAY 13–14＋</div>
+    </div>
+    <p class="phase-goal">通關條件：<b>第一單交付，拿到一段可以公開的顧客感想，然後誠實做出判決。</b></p>
+
+    <div class="quest">
+      <h3><span class="qtag">QUEST 11</span>交付要有儀式感（這決定會不會被轉介紹）</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c27"><label for="c27">交付包：高音質音檔 + 歌詞卡 + 一小段手寫感的話（「這句歌詞來自你說的那個晚上」）</label></li>
+        <li><input type="checkbox" id="c28"><label for="c28">交付後 3 天內問感想，順口要見證：「可以讓我把你這段話放到網站上嗎？」</label></li>
+        <li><input type="checkbox" id="c29"><label for="c29">附一張「轉介紹卡」：介紹朋友來，兩邊各折 NT$500</label></li>
+      </ul>
+    </div>
+
+    <div class="decision">
+      <h4>⚖️ 第 14 天判決卡（三選一，不准拖）</h4>
+      <p>
+      <b>續命</b>：≥1 筆付費 + 你做的時候不痛苦 → 再跑 30 天，目標 10 單，開始建 SOP（這時才准建系統）。<br>
+      <b>轉向</b>：有人回覆有人聊，但不掏錢 → 問題在 offer 不在你。改價格/改場景（婚禮市場？告白場景？），再測 7 天。<br>
+      <b>光榮處決</b>：觸及 50+ 人、幾乎沒人回 → 殺掉它，寫一篇復盤。你會帶著「完整跑過一次出貨」的能力去打下一個點子——那能力比這個點子值錢十倍。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 卡住時 -->
+<section class="stuck">
+  <div class="wrap">
+    <h2 class="sec-title">🆘 卡住的時候，抽一張</h2>
+    <div class="stuck-cards">
+      <div class="stuck-card">
+        <h4>「我想先把系統／工具建好再開始」</h4>
+        <p>這就是那台拖延機在運轉。規則②。系統是給有訂單的人建的。回到你現在停住的那一格，做最小的下一步。</p>
+      </div>
+      <div class="stuck-card">
+        <h4>「demo 太爛了，不敢給人聽」</h4>
+        <p>你的 2,605 小時讓你聽得出 60 分和 90 分的差距——客人聽不出來，客人聽的是「這是我們的故事」。60 分＋真實故事 &gt; 95 分＋假故事。傳出去。</p>
+      </div>
+      <div class="stuck-card">
+        <h4>「私訊朋友好丟臉」</h4>
+        <p>換個角度：你在給他一個「成為最會送禮物的人」的機會。而且腳本最後那句已經給了他台階。丟臉的感覺會在第 4 則訊息後消失，這是所有做過的人的共同經驗。</p>
+      </div>
+      <div class="stuck-card">
+        <h4>「沒人回我」</h4>
+        <p>先看數字：傳了幾個？低於 15 個之前不准下結論。滿 15 個真的沒人回 → 換 hook，不换產品：把「客製歌」改講成「紀念日救星」再測。</p>
+      </div>
+      <div class="stuck-card">
+        <h4>「朋友放我鴿子／產線斷了」</h4>
+        <p>這就是為什麼決策卡叫你留 AI 路線當備援。當天切到路線 B，先交件再說。品質由你的耳朵守住。</p>
+      </div>
+      <div class="stuck-card">
+        <h4>「我又有一個新點子了！」</h4>
+        <p>寫進 Obsidian 的 🌱 區，然後關掉它。你已經有 97 個了。這 14 天，本頁地圖之外的一切都是敵人的偽裝。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="finish">
+  <div class="wrap">
+    <h2 class="serif">出貨數：0 → 1。<br>這是你 4.5 年、5,392 小時裡，還沒亮過的那顆燈。</h2>
+    <p>兩週後回來，把判決卡的結果告訴我。無論是哪一種，我都在。</p>
+  </div>
+</section>
+
+<footer>Working Map for Clancy · 2026-07-02 · 由你的批判型 AI 夥伴繪製</footer>
+
+<script>
+  const boxes=[...document.querySelectorAll('.checklist input[type=checkbox]')];
+  const KEY='clancy-working-map-v1';
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  boxes.forEach(b=>{ if(saved[b.id]) b.checked=true;
+    b.addEventListener('change',()=>{ saved[b.id]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      update();
+    });
+  });
+  function update(){
+    const done=boxes.filter(b=>b.checked).length;
+    document.getElementById('done').textContent=done;
+    document.getElementById('total').textContent=boxes.length;
+    document.getElementById('fill').style.width=(done/boxes.length*100)+'%';
+  }
+  update();
+</script>
+</body>
+</html>

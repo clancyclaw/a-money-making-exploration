@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>賺錢點子地圖｜Clancy</title>
+<meta name="description" content="97 個點子，0 個出貨。這裡是把點子逐一變成真實收入的追蹤頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef; --paper:#fffdf8; --ink:#3d3229; --ink-soft:#6f6156;
+    --rose:#c26d5c; --rose-deep:#a4503f; --gold:#c9a35c; --line:#e8dfd2;
+    --green:#5e7d5a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);line-height:1.9;font-weight:300}
+  h1,h2,h3,.serif{font-family:'Noto Serif TC',serif}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  header{padding:76px 0 52px;text-align:center;border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse 60% 60% at 50% 0%, rgba(201,163,92,.10), transparent)}
+  .eyebrow{letter-spacing:.35em;font-size:.75rem;color:var(--gold);margin-bottom:20px;font-weight:500}
+  header h1{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:600;line-height:1.6}
+  header h1 em{font-style:normal;color:var(--rose)}
+  header p{margin-top:18px;color:var(--ink-soft);font-size:.98rem;max-width:38em;margin-left:auto;margin-right:auto}
+
+  .stats{display:flex;justify-content:center;gap:40px;margin-top:40px;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat .num{font-family:'Noto Serif TC',serif;font-size:2.1rem;color:var(--rose);font-weight:600}
+  .stat .label{font-size:.78rem;color:var(--ink-soft);letter-spacing:.1em;margin-top:4px}
+
+  section{padding:60px 0}
+  .cat-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:14px;flex-wrap:wrap}
+  .cat-head h2{font-size:1.3rem;font-weight:600;letter-spacing:.05em}
+  .cat-head .count{font-size:.8rem;color:var(--ink-soft);letter-spacing:.08em;margin-left:auto}
+  .cat-desc{margin-top:14px;font-size:.92rem;color:var(--ink-soft);max-width:44em}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:26px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:26px 26px;display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(61,50,41,.08)}
+  .card .status{
+    align-self:flex-start;font-size:.72rem;letter-spacing:.1em;font-weight:500;
+    padding:3px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  .status.active{background:rgba(94,125,90,.14);color:var(--green)}
+  .status.idea{background:rgba(201,163,92,.16);color:var(--gold)}
+  .card h3{font-size:1.08rem;font-weight:600;letter-spacing:.03em}
+  .card p{margin-top:10px;font-size:.88rem;color:var(--ink-soft);flex:1}
+  .card .links{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .card a.btn{
+    font-size:.82rem;text-decoration:none;color:var(--rose);border:1px solid var(--rose);
+    border-radius:999px;padding:7px 16px;letter-spacing:.05em;transition:background .2s;
+  }
+  .card a.btn:hover{background:rgba(194,109,92,.08)}
+  .card a.btn.solid{background:var(--rose);color:#fff}
+  .card a.btn.solid:hover{background:var(--rose-deep)}
+
+  .empty-card{
+    border:1px dashed var(--line);border-radius:14px;padding:26px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:var(--ink-soft);font-size:.88rem;min-height:120px;
+  }
+
+  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;font-size:.8rem;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Clancy · Money Machine</div>
+    <h1>97 個點子，<em>0 個出貨</em>。<br>這裡是逐一把它們變真的地方。</h1>
+    <p>每個分類是一種賺錢方式，每張卡片是一個具體點子。點進去看它現在走到哪一步。</p>
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="label">進行中</div></div>
+      <div class="stat"><div class="num">96</div><div class="label">待整理</div></div>
+      <div class="stat"><div class="num">0</div><div class="label">已出貨</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 分類：音樂 / 創作服務 -->
+<section>
+  <div class="wrap">
+    <div class="cat-head">
+      <h2>🎵 音樂與客製創作</h2>
+      <span class="count">1 個點子</span>
+    </div>
+    <p class="cat-desc">用你的耳朵和樂感，把別人的故事變成可以販售的作品。</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="status active">進行中 · Day 1–14</span>
+        <h3>Song for Two｜客製情歌</h3>
+        <p>把情侶的故事寫成專屬歌曲，7 天交付。目標：14 天內收到第一筆陌生人付的錢。</p>
+        <div class="links">
+          <a class="btn solid" href="landing-page.html">產品頁 →</a>
+          <a class="btn" href="working-map.html">執行地圖 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類：內容 / 個人品牌（待補） -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2>📝 內容與個人品牌</h2>
+      <span class="count">待整理</span>
+    </div>
+    <p class="cat-desc">例如：教學、寫作、社群經營、知識型產品。</p>
+    <div class="card-grid">
+      <div class="empty-card">還沒有點子被整理進這裡——把它們從 Obsidian 搬過來就會出現在這</div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類：技能 / 顧問服務（待補） -->
+<section>
+  <div class="wrap">
+    <div class="cat-head">
+      <h2>🛠️ 技能與接案服務</h2>
+      <span class="count">待整理</span>
+    </div>
+    <p class="cat-desc">例如：製作人／混音接案、樂器教學、其他一次性技能變現。</p>
+    <div class="card-grid">
+      <div class="empty-card">還沒有點子被整理進這裡——把它們從 Obsidian 搬過來就會出現在這</div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類：產品 / 被動收入（待補） -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2>📦 產品與被動收入</h2>
+      <span class="count">待整理</span>
+    </div>
+    <p class="cat-desc">例如：模板、樣本包、線上課程、訂閱制內容。</p>
+    <div class="card-grid">
+      <div class="empty-card">還沒有點子被整理進這裡——把它們從 Obsidian 搬過來就會出現在這</div>
+    </div>
+  </div>
+</section>
+
+<footer>Money Machine Index · Clancy · 由你的批判型 AI 夥伴繪製</footer>
+
+</body>
+</html>
