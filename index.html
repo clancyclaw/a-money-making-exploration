@@ -11,12 +11,13 @@
   :root{
     --cream:#faf6ef; --paper:#fffdf8; --ink:#3d3229; --ink-soft:#6f6156;
     --rose:#c26d5c; --rose-deep:#a4503f; --gold:#c9a35c; --line:#e8dfd2;
-    --green:#5e7d5a;
+    --green:#5e7d5a; --grey:#9c9186;
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);line-height:1.9;font-weight:300}
   h1,h2,h3,.serif{font-family:'Noto Serif TC',serif}
-  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
   header{padding:76px 0 52px;text-align:center;border-bottom:1px solid var(--line);
     background:radial-gradient(ellipse 60% 60% at 50% 0%, rgba(201,163,92,.10), transparent)}
@@ -29,6 +30,12 @@
   .stat{text-align:center}
   .stat .num{font-family:'Noto Serif TC',serif;font-size:2.1rem;color:var(--rose);font-weight:600}
   .stat .label{font-size:.78rem;color:var(--ink-soft);letter-spacing:.1em;margin-top:4px}
+  .stats-note{margin-top:22px;font-size:.8rem;color:var(--ink-soft)}
+
+  nav.catnav{padding:22px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(250,246,239,.92);backdrop-filter:blur(6px);z-index:10}
+  nav.catnav .wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  nav.catnav a{font-size:.8rem;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;letter-spacing:.03em;transition:all .2s}
+  nav.catnav a:hover{border-color:var(--rose);color:var(--rose)}
 
   section{padding:60px 0}
   .cat-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:14px;flex-wrap:wrap}
@@ -40,16 +47,18 @@
   .card{
     background:var(--paper);border:1px solid var(--line);border-radius:14px;
     padding:26px 26px;display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease;
+    scroll-margin-top:80px;
   }
   .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(61,50,41,.08)}
   .card .status{
     align-self:flex-start;font-size:.72rem;letter-spacing:.1em;font-weight:500;
-    padding:3px 12px;border-radius:999px;margin-bottom:14px;
+    padding:3px 12px;border-radius:999px;margin-bottom:14px;white-space:nowrap;
   }
   .status.active{background:rgba(94,125,90,.14);color:var(--green)}
   .status.idea{background:rgba(201,163,92,.16);color:var(--gold)}
-  .card h3{font-size:1.08rem;font-weight:600;letter-spacing:.03em}
-  .card p{margin-top:10px;font-size:.88rem;color:var(--ink-soft);flex:1}
+  .status.thin{background:rgba(156,145,134,.14);color:var(--grey)}
+  .card h3{font-size:1.05rem;font-weight:600;letter-spacing:.02em;line-height:1.5}
+  .card p{margin-top:10px;font-size:.86rem;color:var(--ink-soft);flex:1}
   .card .links{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
   .card a.btn{
     font-size:.82rem;text-decoration:none;color:var(--rose);border:1px solid var(--rose);
@@ -77,77 +86,232 @@
     <p>每個分類是一種賺錢方式，每張卡片是一個具體點子。點進去看它現在走到哪一步。</p>
     <div class="stats">
       <div class="stat"><div class="num">1</div><div class="label">進行中</div></div>
-      <div class="stat"><div class="num">96</div><div class="label">待整理</div></div>
+      <div class="stat"><div class="num">26</div><div class="label">已整理</div></div>
       <div class="stat"><div class="num">0</div><div class="label">已出貨</div></div>
     </div>
+    <p class="stats-note">這一批 26 個點子整理自 AIOS「💡 創業 Ventures」清單。Project Incubator 裡還有 50+ 個評分過的點子尚未同步進來，會陸續補上。</p>
   </div>
 </header>
 
-<!-- 分類：音樂 / 創作服務 -->
-<section>
+<nav class="catnav">
+  <div class="wrap">
+    <a href="#music">🎵 音樂與客製創作</a>
+    <a href="#ai">🤖 AI / Agent / 工具</a>
+    <a href="#social">📱 社群 / 內容 / 漲粉</a>
+    <a href="#physical">🎉 實體 / 活動</a>
+    <a href="#finance">💰 金融 / 投資</a>
+    <a href="#passive">🛒 小產品 / 被動收入</a>
+  </div>
+</nav>
+
+<!-- 音樂與客製創作 -->
+<section id="music">
   <div class="wrap">
     <div class="cat-head">
       <h2>🎵 音樂與客製創作</h2>
-      <span class="count">1 個點子</span>
+      <span class="count">3 個點子</span>
     </div>
     <p class="cat-desc">用你的耳朵和樂感，把別人的故事變成可以販售的作品。</p>
     <div class="card-grid">
-      <div class="card">
+      <div class="card" id="song-for-two">
         <span class="status active">進行中 · Day 1–14</span>
         <h3>Song for Two｜客製情歌</h3>
-        <p>把情侶的故事寫成專屬歌曲，7 天交付。目標：14 天內收到第一筆陌生人付的錢。</p>
+        <p>讓情侶回答關於彼此的問題（重要的事、個性、外貌、深刻回憶），生成客製化歌詞與旋律當禮物賣。已有完整規劃：MVP、定價驗證、Suno API 串接、廣告投放策略。目前目標是 14 天內收到第一筆陌生人付的錢。</p>
         <div class="links">
           <a class="btn solid" href="landing-page.html">產品頁 →</a>
           <a class="btn" href="working-map.html">執行地圖 →</a>
         </div>
       </div>
+      <div class="card" id="lofi-town">
+        <span class="status thin">內容單薄</span>
+        <h3>Lofi Town 風專注音樂平台</h3>
+        <p>仿照 Lofi Town 做一個抒發寫作／專注用的 app 或平台，順勢在裡面置入推廣自己的音樂。作者自己筆記裡也懷疑不如直接做 reels music，還沒有展開。</p>
+      </div>
+      <div class="card" id="lyric-naming">
+        <span class="status idea">有具體構想</span>
+        <h3>歌詞冠名權｜出價買下歌詞裡的名字</h3>
+        <p>寫一首歌，把其中「名字」的部分留空並公開標價，讓大家 donate 競價，出價最高者的名字會被寫進歌曲正式發布。受 IG reel 啟發，玩法描述具體，尚未執行。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 分類：內容 / 個人品牌（待補） -->
-<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<!-- AI / Agent / 工具 -->
+<section id="ai" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="cat-head">
-      <h2>📝 內容與個人品牌</h2>
-      <span class="count">待整理</span>
+      <h2>🤖 AI / Agent / 工具</h2>
+      <span class="count">7 個點子</span>
     </div>
-    <p class="cat-desc">例如：教學、寫作、社群經營、知識型產品。</p>
+    <p class="cat-desc">把你自己搭 Agent、用 AI 工具的習慣，變成給別人用的產品或服務。</p>
     <div class="card-grid">
-      <div class="empty-card">還沒有點子被整理進這裡——把它們從 Obsidian 搬過來就會出現在這</div>
+      <div class="card" id="influencer-site-bot">
+        <span class="status idea">有具體構想</span>
+        <h3>網紅建站機器人｜爬 IG 自動生成形象網站</h3>
+        <p>用機器人爬梳網紅／翻唱創作者的 Instagram 風格，自動產出一個簡易網站 Demo，再賣給對方當作個人官網。</p>
+      </div>
+      <div class="card" id="voiceprint-subtitle">
+        <span class="status idea">有具體構想</span>
+        <h3>聲紋辨識字幕機｜吵雜環境專屬字幕</h3>
+        <p>字幕模型不只轉錄語音，還能靠聲紋辨識鎖定特定講者，在吵鬧環境（如餐廳）中只為指定的人產生字幕並標註是誰在說話。技術構想具體，尚未動工。</p>
+      </div>
+      <div class="card" id="ai-agent-dashboard">
+        <span class="status thin">內容單薄</span>
+        <h3>AI Agent 管控儀表板</h3>
+        <p>想做一個視覺化的路線圖／邏輯圖網頁，用來管理和監控自己養的多個 AI Agent。目前只有一句話構想。</p>
+      </div>
+      <div class="card" id="threads-ai-assistant">
+        <span class="status thin">內容單薄</span>
+        <h3>Threads 個人化 AI 助理</h3>
+        <p>想收集／建立一個類似 Meta AI 的 Threads AI，但可以自己標記、提問並指派它執行任務。只有一個空的待辦框，幾乎沒展開。</p>
+      </div>
+      <div class="card" id="ai-gift-picker">
+        <span class="status thin">內容單薄</span>
+        <h3>AI 選禮物機器人</h3>
+        <p>做一個能連結 Etsy 等聯盟行銷網站的選禮物機器人，靠推薦禮物賺聯盟分潤。檔案內容為空，僅有標題構想。</p>
+      </div>
+      <div class="card" id="agent-design-pattern">
+        <span class="status thin">學習筆記</span>
+        <h3>AI Agent 設計模式研究</h3>
+        <p>整理 YouTube 上看到的三種 Agent 架構（單一／序列式／並行）優缺點比較，屬於學習筆記而非可變現的產品構想，先留著當背景知識。</p>
+      </div>
+      <div class="card" id="invest-agent-skeleton">
+        <span class="status thin">內容不明</span>
+        <h3>投資 AI Agent 設計骨架</h3>
+        <p>內容僅為幾張截圖附件，推測是投資類 AI Agent 的架構草圖，具體內容還沒寫成文字，需要回頭補完。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 分類：技能 / 顧問服務（待補） -->
-<section>
+<!-- 社群 / 內容 / 漲粉 -->
+<section id="social">
   <div class="wrap">
     <div class="cat-head">
-      <h2>🛠️ 技能與接案服務</h2>
-      <span class="count">待整理</span>
+      <h2>📱 社群 / 內容 / 漲粉</h2>
+      <span class="count">6 個點子</span>
     </div>
-    <p class="cat-desc">例如：製作人／混音接案、樂器教學、其他一次性技能變現。</p>
+    <p class="cat-desc">流量、帳號、內容套路本身可以是產品，不一定要先有別的商品。</p>
     <div class="card-grid">
-      <div class="empty-card">還沒有點子被整理進這裡——把它們從 Obsidian 搬過來就會出現在這</div>
+      <div class="card" id="account-farm">
+        <span class="status idea">分析最完整</span>
+        <h3>帳號農場｜IG/Threads 養號轉賣</h3>
+        <p>用住宅代理 IP、指紋瀏覽器與實體 SIM 卡矩陣式養 100 個 Instagram/Threads 帳號，養到一定粉絲數後轉賣。筆記中有詳細成本拆解與 ROI 試算（萬粉帳號 ROI 估算 500%–1500%），是這批點子裡分析最接近可執行的一個。</p>
+      </div>
+      <div class="card" id="pr-negotiation-ai">
+        <span class="status idea">有初步商業模式</span>
+        <h3>AI 社群公關談判公司</h3>
+        <p>網路上發生炎上事件時，由 AI 擔任談判者幫雙方爭取好的和解結果，並向「雙方」收費。筆記中已標記 ready-to-do，並附商業模式評估連結，細節仍待補完。</p>
+      </div>
+      <div class="card" id="growth-template-library">
+        <span class="status thin">內容單薄</span>
+        <h3>漲粉公式模板庫</h3>
+        <p>蒐集幾支高互動的 Threads/IG 貼文與帳號作為漲粉公式範本，準備拆解套用，目前僅存幾個參考連結。</p>
+      </div>
+      <div class="card" id="movie-remix-growth">
+        <span class="status thin">內容單薄</span>
+        <h3>電影二創漲粉術</h3>
+        <p>把每部熱門電影（如《Project Hail Mary》）當作二創素材，搭配其配樂做內容衝流量、漲粉絲。目前僅存參考連結，未展開具體做法。</p>
+      </div>
+      <div class="card" id="viral-post-db">
+        <span class="status thin">內容單薄</span>
+        <h3>爆文資料庫</h3>
+        <p>收集 Threads 等平台的爆紅貼文作為素材庫，供之後分析套路或仿寫使用，屬於素材蒐集階段。</p>
+      </div>
+      <div class="card" id="companion-persona">
+        <span class="status thin">內容單薄</span>
+        <h3>情感陪伴人設研究</h3>
+        <p>記錄了兩個角色給人的強烈情感陪伴感受，想模仿複製這種「能量」做內容或人設，但筆記偏個人感受記錄，具體怎麼變現還沒說清楚。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 分類：產品 / 被動收入（待補） -->
-<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<!-- 實體 / 活動 -->
+<section id="physical" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="cat-head">
-      <h2>📦 產品與被動收入</h2>
-      <span class="count">待整理</span>
+      <h2>🎉 實體 / 活動</h2>
+      <span class="count">4 個點子</span>
     </div>
-    <p class="cat-desc">例如：模板、樣本包、線上課程、訂閱制內容。</p>
+    <p class="cat-desc">在現場、在活動裡發生的生意——體驗感是賣點。</p>
     <div class="card-grid">
-      <div class="empty-card">還沒有點子被整理進這裡——把它們從 Obsidian 搬過來就會出現在這</div>
+      <div class="card" id="photo-booth">
+        <span class="status thin">內容單薄</span>
+        <h3>拍貼機快閃創業</h3>
+        <p>想在活動場合擺拍貼機做快閃生意，覺得很好玩、很適合活動場景，已用 AI 跑過一次分析，細節還沒展開。</p>
+      </div>
+      <div class="card" id="custom-picture-book">
+        <span class="status thin">內容單薄</span>
+        <h3>客製化壽星繪本</h3>
+        <p>受 Instagram 貼文啟發，做一本為壽星量身打造的客製化繪本作為生日禮物商品。只有一個靈感來源連結，完全未展開。</p>
+      </div>
+      <div class="card" id="handwritten-mail">
+        <span class="status thin">內容單薄</span>
+        <h3>高端手寫寄信服務</h3>
+        <p>提供高端、手寫風格的寄信服務，可寄送到任何地點，做為情感類客製化服務銷售。檔案內容幾乎為空。</p>
+      </div>
+      <div class="card" id="michelin-sop">
+        <span class="status thin">靈感筆記</span>
+        <h3>米其林級 SOP 精神</h3>
+        <p>受一次米其林等級餐廳用餐經驗啟發，想學那種對每個細節、比例、SOP 長期堅持的專業精神。屬於心得反思，還沒指向具體要做的產品或生意。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<footer>Money Machine Index · Clancy · 由你的批判型 AI 夥伴繪製</footer>
+<!-- 金融 / 投資 -->
+<section id="finance">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2>💰 金融 / 投資</h2>
+      <span class="count">2 個點子</span>
+    </div>
+    <p class="cat-desc">跟音樂、內容都無關，純粹用資訊差或規則賺錢的點子。</p>
+    <div class="card-grid">
+      <div class="card" id="trump-trading-bot">
+        <span class="status idea">有具體構想</span>
+        <h3>川普話語追蹤交易機器人</h3>
+        <p>做一個事件驅動交易機器人，監控公開言論，一旦提到要買什麼就跟單買進，並設計在大事件或價格暴漲後出場的機制。進出場邏輯清楚，尚未寫程式或回測。</p>
+      </div>
+      <div class="card" id="founder-exit-investing">
+        <span class="status thin">內容單薄</span>
+        <h3>「創辦人出走」投資策略</h3>
+        <p>觀察第一線技術人才離職後自行創業的公司（例如 OpenAI 員工出走創立 Anthropic）作為投資標的篩選邏輯。只有一句話構想，未展開篩選方法。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 小產品 / 被動收入 -->
+<section id="passive" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2>🛒 小產品 / 被動收入</h2>
+      <span class="count">3 個點子</span>
+    </div>
+    <p class="cat-desc">做一次、賣很多次的輕量產品。</p>
+    <div class="card-grid">
+      <div class="card" id="wallpaper-shop">
+        <span class="status thin">內容單薄</span>
+        <h3>設計桌布小物販售</h3>
+        <p>用一個簡單的圖像設計就能做成桌布類商品販售，走輕量被動收入模式。只有一句話加參考圖，未展開執行細節。</p>
+      </div>
+      <div class="card" id="travel-guide-pack">
+        <span class="status thin">內容單薄</span>
+        <h3>旅遊行程整理包</h3>
+        <p>受 Instagram 貼文啟發，想做旅遊行程／資訊整理類的數位商品來賣。只存一個靈感來源連結，完全未展開。</p>
+      </div>
+      <div class="card" id="ldr-gift-card">
+        <span class="status idea">有具體案例</span>
+        <h3>遠距情侶轉贈型禮物卡</h3>
+        <p>針對遠距離戀愛的情侶，設計一種類似禮物卡的付費轉贈機制，筆記中有具體案例與金額設想，但機制本身（平台／規則細節）還沒說清楚，需要先確認合規性再評估。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Money Machine Index · Clancy · 由你的批判型 AI 夥伴繪製 · 來源：AIOS 💡 創業 Ventures</footer>
 
 </body>
 </html>
