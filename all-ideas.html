@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全部 85 個評分點子｜Money Machine</title>
+<meta name="description" content="Project Incubator 中控中心的完整評分表：85 個點子，5 個維度評分，依自動化潛力排序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef; --paper:#fffdf8; --ink:#3d3229; --ink-soft:#6f6156;
+    --rose:#c26d5c; --rose-deep:#a4503f; --gold:#c9a35c; --line:#e8dfd2;
+    --green:#5e7d5a; --grey:#9c9186; --warn:#b5482f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;font-weight:300}
+  h1,h2,.serif{font-family:'Noto Serif TC',serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  header{padding:52px 0 34px;text-align:center;border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse 60% 60% at 50% 0%, rgba(201,163,92,.10), transparent)}
+  .eyebrow{letter-spacing:.3em;font-size:.72rem;color:var(--gold);margin-bottom:14px;font-weight:500}
+  header h1{font-size:clamp(1.4rem,3.6vw,2rem);font-weight:600}
+  header p{margin-top:12px;color:var(--ink-soft);font-size:.92rem;max-width:42em;margin-left:auto;margin-right:auto}
+  .back{display:inline-block;margin-top:18px;font-size:.82rem;color:var(--rose);text-decoration:none;border-bottom:1px dashed var(--rose)}
+
+  .stats{display:flex;justify-content:center;gap:32px;margin-top:26px;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat .num{font-family:'Noto Serif TC',serif;font-size:1.7rem;color:var(--rose);font-weight:600}
+  .stat .label{font-size:.72rem;color:var(--ink-soft);letter-spacing:.08em;margin-top:2px}
+
+  .controls{position:sticky;top:0;background:rgba(250,246,239,.95);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);padding:16px 0;z-index:10}
+  .controls .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .controls input[type=search]{
+    flex:1;min-width:180px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+    background:var(--paper);font-family:inherit;font-size:.88rem;color:var(--ink);outline:none;
+  }
+  .controls input[type=search]:focus{border-color:var(--rose)}
+  .tab{
+    font-size:.8rem;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);
+    border-radius:999px;padding:8px 16px;cursor:pointer;letter-spacing:.03em;transition:all .15s;white-space:nowrap;
+  }
+  .tab:hover{border-color:var(--rose);color:var(--rose)}
+  .tab.on{background:var(--ink);color:#efe8de;border-color:var(--ink)}
+  .sortbar{font-size:.78rem;color:var(--ink-soft);margin-left:auto}
+  .sortbar select{font-family:inherit;font-size:.8rem;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--paper);color:var(--ink)}
+
+  main{padding:34px 0 70px}
+  .count-line{font-size:.82rem;color:var(--ink-soft);margin-bottom:18px}
+
+  .idea-grid{display:flex;flex-direction:column;gap:10px}
+  .idea{
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:16px 20px;display:grid;grid-template-columns:1fr auto auto;gap:6px 18px;align-items:center;
+  }
+  .idea.gray{border-color:rgba(181,72,47,.35);background:rgba(181,72,47,.03)}
+  .idea .name{font-size:.96rem;font-weight:500;grid-column:1/2}
+  .idea .note{font-size:.8rem;color:var(--ink-soft);grid-column:1/-1;margin-top:2px;line-height:1.7}
+  .idea .note.warn{color:var(--warn)}
+  .idea .badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .pill{font-size:.68rem;letter-spacing:.06em;padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .pill.tier1{background:rgba(94,125,90,.14);color:var(--green)}
+  .pill.tier2{background:rgba(201,163,92,.16);color:var(--gold)}
+  .pill.tier3{background:rgba(156,145,134,.14);color:var(--grey)}
+  .pill.tier0{background:rgba(181,72,47,.12);color:var(--warn)}
+  .status{font-size:.9rem}
+  .score{display:flex;align-items:center;gap:8px;justify-self:end}
+  .score .bar{width:70px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+  .score .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--rose))}
+  .score .val{font-family:'Noto Serif TC',serif;font-weight:600;font-size:1rem;color:var(--rose);min-width:28px;text-align:right}
+  .dims{display:flex;gap:4px;font-size:.68rem;color:var(--ink-soft);grid-column:1/2;margin-top:2px}
+  .dims span{background:var(--cream);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+
+  .empty{text-align:center;color:var(--ink-soft);padding:60px 0;font-size:.9rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;font-size:.78rem;color:var(--ink-soft)}
+  @media(max-width:640px){.idea{grid-template-columns:1fr}.score{justify-self:start}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Clancy · Money Machine</div>
+    <h1>85 個點子，5 個維度打分，一張表看完</h1>
+    <p>資料來自 Project Incubator「🚀 中控中心」。分數是以「一個人 + agent / n8n / AI 工具」為前提的主觀評估，越接近全自動化排越前面，是排序起點，不是市場結論。</p>
+    <a class="back" href="index.html">← 回到分類首頁</a>
+    <div class="stats">
+      <div class="stat"><div class="num">85</div><div class="label">已評分</div></div>
+      <div class="stat"><div class="num">18</div><div class="label">第一梯隊</div></div>
+      <div class="stat"><div class="num">31</div><div class="label">第二梯隊</div></div>
+      <div class="stat"><div class="num">30</div><div class="label">第三梯隊</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">灰色地帶</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <button class="tab on" data-tier="all">全部</button>
+    <button class="tab" data-tier="1">🟢 第一梯隊</button>
+    <button class="tab" data-tier="2">🟡 第二梯隊</button>
+    <button class="tab" data-tier="3">🟠 第三梯隊</button>
+    <button class="tab" data-tier="0">🌑 灰色地帶</button>
+    <input type="search" id="q" placeholder="搜尋點子名稱或備註…">
+    <div class="sortbar">
+      排序
+      <select id="sortsel">
+        <option value="score-desc">綜合分（高→低）</option>
+        <option value="score-asc">綜合分（低→高）</option>
+        <option value="auto-desc">自動化（高→低）</option>
+        <option value="revenue-desc">潛在收益（高→低）</option>
+        <option value="speed-desc">變現速度（高→低）</option>
+        <option value="name">名稱</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <p class="count-line" id="countline"></p>
+    <div class="idea-grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">沒有符合的點子——換個關鍵字試試。</div>
+  </div>
+</main>
+
+<footer>Money Machine · 全點子總表 · 來源：Project Incubator 🚀 中控中心 — 點子煉金台</footer>
+
+<script>
+// n=name, t=tier(1/2/3/0), a/k/r/v/s = 自動化/省token/收益/可驗證/變現速度, c=綜合分, st=狀態, note=判斷或風險備註
+const DATA = [
+{n:"Threads 主題旅遊 Agent（爬 Google Map 抓熱點，賣行程 + 接廣告）",t:1,a:5,k:3,r:4,v:3,s:3,c:4.0,st:"🌱",note:"最完整的 agent 閉環：抓資料→生內容→發佈→變現都能自動。主題化是差異點，先做 1 個主題驗證"},
+{n:"n8n affiliate（幫用戶解決一個自動化痛點 → 自然有理由訂閱）",t:1,a:4,k:4,r:4,v:4,s:3,c:3.9,st:"🌱",note:"變現邏輯最扎實、可驗證高。你已經在玩 n8n，護城河是「真的解決問題」"},
+{n:"AI 自動部落格 / SEO 產文站",t:1,a:5,k:4,r:3,v:3,s:2,c:3.8,st:"🌱",note:"純文字、省 token、可全自動排程。慢熱靠 SEO 複利"},
+{n:"AI 消化電子報 → 精華輸出（Lenny's 等）",t:1,a:5,k:4,r:2,v:4,s:2,c:3.8,st:"🌱",note:"技術最簡單的全自動流，先自用再包成訂閱"},
+{n:"Cashback / Referral code 整理站",t:1,a:4,k:5,r:2,v:5,s:3,c:3.8,st:"🌱",note:"內容可自動產、對錯好查、幾乎零 token。被動收入暖身首選"},
+{n:"GPT 家庭號 $300/M",t:1,a:3,k:5,r:3,v:5,s:5,c:3.8,st:"🚀",note:"已經在賺、別讓它閒置。半自動、現成現金流，先把它顧好"},
+{n:"Promptbase 自動上架（n8n 重建）",t:1,a:4,k:3,r:3,v:4,s:4,c:3.7,st:"🔨",note:"SOP 已寫很細、半自動可跑，最接近 100% 自動出貨的一個"},
+{n:"賣 spreadsheet / Notion 模板",t:1,a:3,k:5,r:3,v:5,s:4,c:3.7,st:"🌱",note:"你本來就在做表格，副產品上架，零邊際成本、對錯好查"},
+{n:"Make micro service（飲料×時事關聯發文，賣 $5/$10）",t:1,a:5,k:4,r:2,v:3,s:3,c:3.7,st:"🌱",note:"小而全自動、可量產，單價低靠數量"},
+{n:"n8n SEO 工作流（做成服務/模板賣）",t:1,a:4,k:4,r:3,v:4,s:3,c:3.7,st:"🌱",note:"和 affiliate 站同源，可一魚兩吃"},
+{n:"AI Linebot / Line 群組自動回覆",t:1,a:4,k:4,r:3,v:4,s:3,c:3.7,st:"🌱",note:"台灣場景明確、可賣給商家，可驗證高"},
+{n:"YouTube 多影片揉合 Summary 工具",t:1,a:4,k:3,r:3,v:4,s:3,c:3.6,st:"🌱",note:"「多影片彙整」是差異點，否則易被現成工具取代"},
+{n:"ai 對談 → 文章 workflow",t:1,a:5,k:4,r:2,v:3,s:2,c:3.6,st:"🌱",note:"全自動內容引擎，餵其他產品流量"},
+{n:"選禮物機器人（接 Etsy / affiliate）",t:1,a:4,k:3,r:3,v:4,s:3,c:3.6,st:"🌱",note:"聊天選禮 + 抽成，寄生送禮季流量"},
+{n:"自動匯出 followers 工具",t:1,a:5,k:4,r:1,v:4,s:2,c:3.6,st:"🌱",note:"已驗證可做，收益低，當內部工具或引流贈品"},
+{n:"n8n veo3 自動影片帳號",t:1,a:5,k:1,r:3,v:3,s:2,c:3.5,st:"🌱",note:"⚠️ 全自動但超燒 token（影片生成），先算清成本再放大"},
+{n:"instagram / whatsapp outreach 自動化",t:1,a:4,k:4,r:3,v:3,s:3,c:3.5,st:"🌱",note:"⚠️ 工具好做，封號風險高，建議當內部工具"},
+{n:"PDF Profit — 歌詞分析產品",t:1,a:4,k:4,r:2,v:4,s:3,c:3.5,st:"🌱",note:"結合你音樂專長 + 可自動產，數位交付好驗證"},
+
+{n:"Song for Two｜寫歌給情侶的禮物網站",t:2,a:3,k:3,r:4,v:4,s:3,c:3.4,st:"🌱",note:"你的不公平優勢（音樂×禮物），客單高。下單自動、製作半自動 —— 目前是進行中的旗艦專案",link:"landing-page.html"},
+{n:"AI 工具打包販賣 / 工具介紹表",t:2,a:3,k:4,r:3,v:4,s:3,c:3.3,st:"🌱",note:"把零散 AI 工具策展成產品"},
+{n:"AI 繪本 / 客製化壽星繪本",t:2,a:3,k:2,r:4,v:4,s:3,c:3.3,st:"🌱",note:"禮物市場願付費，圖像生成較耗 token"},
+{n:"賣旅遊整理 PDF",t:2,a:3,k:4,r:2,v:5,s:3,c:3.3,st:"🌱",note:"一次整理多次賣，對錯好查"},
+{n:"crypto 返佣 + threads 帳號",t:2,a:3,k:4,r:3,v:4,s:3,c:3.3,st:"🌱",note:"返佣模式，靠流量，和內容引擎綁著做"},
+{n:"Reels 自動製作工具 / Daily Dose",t:2,a:4,k:2,r:3,v:3,s:2,c:3.2,st:"🌱",note:"可自動產，影像耗 token"},
+{n:"AI 爆文收集 + 自動產文",t:2,a:4,k:4,r:2,v:3,s:2,c:3.2,st:"🌱",note:"內容軍火庫，餵漲粉用"},
+{n:"Chrome 插件 / 瀏覽器自動化",t:2,a:4,k:4,r:2,v:3,s:2,c:3.2,st:"🌱",note:"自動化載體，先想清楚要賣什麼功能"},
+{n:"賣桌布 / Mac 動畫桌布服務",t:2,a:3,k:3,r:2,v:5,s:3,c:3.2,st:"🌱",note:"純被動小錢，練出貨用"},
+{n:"星座 / 天氣推歌",t:2,a:4,k:4,r:1,v:4,s:2,c:3.2,st:"🌱",note:"輕量可自動、易病毒傳播，難直接變現，當漲粉素材"},
+{n:"AI agent 教學 pdf + 大量廣告曝光",t:2,a:3,k:3,r:3,v:4,s:3,c:3.2,st:"🌱",note:"教育產品 + 自動投放"},
+{n:"N8n 部署 / 設計服務（需作品集）",t:2,a:2,k:4,r:4,v:4,s:4,c:3.2,st:"🌱",note:"換時間的服務業，現金快，自動化低"},
+{n:"Small Business：社群內容做成 time capsule 網站",t:2,a:3,k:3,r:3,v:4,s:3,c:3.2,st:"🌱",note:"niche 但情感價值高"},
+{n:"複製 / 本地化某個驗證過的網站",t:2,a:3,k:3,r:3,v:4,s:3,c:3.2,st:"🌱",note:"務實，確認不侵權"},
+{n:"媽媽資金：Pionex 網格機器人",t:2,a:4,k:5,r:2,v:2,s:3,c:3.2,st:"🔨",note:"自用理財非產品，注意風險"},
+{n:"海巡有趣人類機器人 + 網站",t:2,a:4,k:3,r:2,v:3,s:2,c:3.1,st:"🌱",note:"爬蟲 + 策展，要定義「有趣」訊號與變現"},
+{n:"收集 threads 的 AI（自 tag 自問自動行動）",t:2,a:4,k:3,r:2,v:3,s:2,c:3.1,st:"🌱",note:"個人化 agent，先自用"},
+{n:"似顏繪創業（Midjourney / Moonshot）",t:2,a:3,k:2,r:3,v:4,s:3,c:3.1,st:"🌱",note:"圖像耗 token，禮物/活動需求穩"},
+{n:"12 Week Year → AI Coach 主動調整訓練營",t:2,a:3,k:3,r:4,v:3,s:2,c:3.1,st:"🌱",note:"可延伸到多本書，訂閱制收益高"},
+{n:"AI Case Study 頻道（Startup Story 風）",t:2,a:3,k:3,r:3,v:4,s:2,c:3.1,st:"🌱",note:"內容 + 個人品牌，複利高"},
+{n:"AI Music：Suno 多風格 cover",t:2,a:4,k:2,r:2,v:3,s:3,c:3.1,st:"🌱",note:"可量產，版權要注意"},
+{n:"拍貼機創業（活動場）",t:2,a:1,k:5,r:4,v:5,s:4,c:3.1,st:"🌱",note:"高毛利好玩，但全實體、agent 幫不上，屬另一條線"},
+{n:"deepwiki 生成工作流",t:2,a:4,k:3,r:1,v:4,s:2,c:3.1,st:"🌱",note:"工具型，收益不明"},
+{n:"Affiliate 產品演示 / 套利",t:2,a:3,k:4,r:3,v:3,s:3,c:3.1,st:"🌱",note:"內容 + 抽成"},
+{n:"AI doodle instagram photo saas",t:2,a:3,k:2,r:3,v:4,s:2,c:3.0,st:"🌱",note:"圖像 saas，留存難"},
+{n:"n8nguide 整站（教學/Roadmap/品牌/團隊/平台）",t:2,a:2,k:4,r:4,v:4,s:2,c:3.0,st:"🌱",note:"大工程、收益高，但你筆記自己寫「不要賣課太累」——當品牌資產而非主收入"},
+{n:"ultimate guitar training schedule 網站",t:2,a:3,k:4,r:2,v:4,s:2,c:3.0,st:"🌱",note:"結合音樂教學"},
+{n:"Use ChatGPT 做課程",t:2,a:3,k:4,r:3,v:3,s:2,c:3.0,st:"🌱",note:"課程產線"},
+{n:"美股投資 AI Agent",t:2,a:4,k:2,r:4,v:1,s:2,c:3.0,st:"🌱",note:"⚠️ 自動化高但可驗證性極低，放著跑會賠錢，先解決資訊源"},
+{n:"每日 AI 交易測試 $500",t:2,a:4,k:2,r:4,v:1,s:2,c:3.0,st:"🔨💤",note:"⚠️ 已實測 3/20 架構失敗（資訊太表面）。先解決私有數據源再續，否則錢坑"},
+{n:"AI 簽證顧問",t:2,a:3,k:3,r:3,v:3,s:3,c:3.0,st:"🌱",note:"規則明確、可自動查，niche"},
+
+{n:"instagram account「sell rizz」",t:3,a:3,k:4,r:2,v:3,s:3,c:2.9,st:"🌱",note:"內容帳號變現"},
+{n:"AI 廣告賣給小商家",t:3,a:2,k:3,r:4,v:3,s:4,c:2.9,st:"🌱",note:"服務業，現金快"},
+{n:"社群公關 / 幫人經營社群",t:3,a:2,k:3,r:4,v:3,s:4,c:2.9,st:"🌱",note:"用你的自動化工具接案"},
+{n:"傳產美庫存 / 玻璃店 發文轉賣",t:3,a:2,k:4,r:3,v:4,s:3,c:2.9,st:"🌱",note:"套利型，要跑現場"},
+{n:"Foodpanda / UberEats 禮券轉賣家人",t:3,a:2,k:5,r:1,v:5,s:4,c:2.9,st:"🌱",note:"一次性小錢"},
+{n:"Crypto 自動交易機器人",t:3,a:4,k:3,r:3,v:1,s:2,c:2.9,st:"❌",note:"已標記放棄，併入交易主線"},
+{n:"POD & Midjourney / 四格動畫貼紙",t:3,a:3,k:2,r:2,v:4,s:3,c:2.9,st:"🌱",note:"圖像產品"},
+{n:"數位課程小產品",t:3,a:2,k:4,r:3,v:4,s:2,c:2.8,st:"🌱",note:"課程暖身"},
+{n:"0–1000 粉 IG 經營課程",t:3,a:2,k:4,r:3,v:4,s:2,c:2.8,st:"🌱",note:"要先有成績背書"},
+{n:"直播練琴 + Donate",t:3,a:2,k:4,r:2,v:4,s:4,c:2.8,st:"🌱",note:"零成本、順手開"},
+{n:"班服隨機生成 + 接洽",t:3,a:2,k:3,r:3,v:4,s:3,c:2.8,st:"🌱",note:"校園市場，要業務"},
+{n:"airbnb 歷年資料可視化",t:3,a:3,k:4,r:1,v:4,s:2,c:2.8,st:"🌱",note:"作品集型"},
+{n:"模板公式漲粉起號",t:3,a:3,k:4,r:2,v:3,s:2,c:2.8,st:"🌱",note:"所有產品的流量基建"},
+{n:"養 instagram 帳號投資",t:3,a:3,k:4,r:2,v:3,s:2,c:2.8,st:"🌱",note:"同上，長線"},
+{n:"高端手寫寄信服務",t:3,a:1,k:5,r:3,v:5,s:3,c:2.8,st:"🌱",note:"利基高客單，人工密集"},
+{n:"lofi town 專注 app（推自己歌）",t:3,a:2,k:3,r:3,v:4,s:2,c:2.7,st:"🌱",note:"用 app 當音樂通路聰明，留存難，先做網頁"},
+{n:"Music IDLE Game（Bongo cat 音樂家版）",t:3,a:2,k:3,r:3,v:4,s:2,c:2.7,st:"🌱",note:"很有你的味道、傳播性強"},
+{n:"寫歌標價賣名字位置",t:3,a:2,k:4,r:2,v:4,s:3,c:2.7,st:"🌱",note:"趣味付費點"},
+{n:"Emo Desk Robot / GPT 陪伴小寵物",t:3,a:3,k:3,r:2,v:3,s:2,c:2.7,st:"🌱",note:"陪伴型，變現要設計"},
+{n:"ear training app 賣 Berklee press",t:3,a:2,k:3,r:3,v:4,s:2,c:2.7,st:"🌱",note:"B2B 音樂教育"},
+{n:"Canva Profit",t:3,a:2,k:4,r:2,v:4,s:3,c:2.7,st:"🌱",note:"模板 / 設計變現"},
+{n:"ChatGPT Pro 帳號賺錢",t:3,a:2,k:4,r:2,v:4,s:3,c:2.7,st:"🌱",note:"帳號分享，注意 ToS"},
+{n:"Ebay / 二手 resell（pistol → 更多）",t:3,a:1,k:5,r:2,v:5,s:4,c:2.7,st:"🌱",note:"全實體"},
+{n:"air draw for kids（過年賺錢）",t:3,a:1,k:5,r:2,v:5,s:4,c:2.7,st:"🌱",note:"季節性實體"},
+{n:"手機朗讀訊息 app / telegram 朗讀",t:3,a:3,k:3,r:1,v:4,s:2,c:2.7,st:"🌱",note:"概念新奇，need「為何用」"},
+{n:"QRcode shirt marketing",t:3,a:2,k:4,r:2,v:4,s:3,c:2.7,st:"🌱",note:"行銷點子"},
+{n:"講座自動化",t:3,a:3,k:3,r:2,v:3,s:2,c:2.7,st:"🌱",note:"流程自動化題"},
+{n:"音樂地圖 + 一鍵現場直播架設",t:3,a:2,k:2,r:4,v:3,s:2,c:2.6,st:"🌱",note:"願景大、變現清楚，技術重，拆小"},
+{n:"散步放置遊戲 / 散步閒置機器人",t:3,a:2,k:3,r:2,v:3,s:2,c:2.3,st:"🌱",note:"留存獲客極難"},
+{n:"語音辨識認人 / 認聲線",t:3,a:2,k:2,r:2,v:3,s:2,c:2.2,st:"🌱",note:"定位不清，先想 use case"},
+
+{n:"tinder 自動聊天 + OnlyFans",t:0,a:4,k:3,r:4,v:3,s:3,c:3.6,st:"⚠️",note:"多重平台 ToS 風險、不可逆"},
+{n:"NSFW Bot",t:0,a:4,k:2,r:4,v:3,s:3,c:3.5,st:"⚠️",note:"支付商封鎖風險高"},
+{n:"空投機器人 / 套利",t:0,a:4,k:3,r:3,v:2,s:3,c:3.2,st:"⚠️",note:"灰色、收益不穩"},
+{n:"OnlyFans + 技術經營（模式參考）",t:0,a:2,k:3,r:4,v:3,s:3,c:3.0,st:"⚠️",note:"與個人品牌衝突，可逆性低"},
+{n:"Porn + 假番號 → IG",t:0,a:3,k:3,r:3,v:3,s:3,c:3.0,st:"⚠️",note:"帳號秒封、可能違法"},
+{n:"假藍圖 / 假數據耕耘 100 天賣課程",t:0,a:2,k:3,r:3,v:2,s:2,c:2.5,st:"⚠️",note:"信任成本高，傷品牌"},
+];
+
+const TIER_LABEL = {1:"tier1",2:"tier2",3:"tier3",0:"tier0"};
+const TIER_NAME = {1:"第一梯隊",2:"第二梯隊",3:"第三梯隊",0:"灰色地帶"};
+
+let curTier = "all";
+let curQuery = "";
+let curSort = "score-desc";
+
+function render(){
+  let rows = DATA.filter(d => curTier==="all" || String(d.t)===curTier);
+  if(curQuery){
+    const q = curQuery.toLowerCase();
+    rows = rows.filter(d => d.n.toLowerCase().includes(q) || d.note.toLowerCase().includes(q));
+  }
+  rows = rows.slice().sort((a,b)=>{
+    switch(curSort){
+      case "score-asc": return a.c-b.c;
+      case "auto-desc": return b.a-a.a;
+      case "revenue-desc": return b.r-a.r;
+      case "speed-desc": return b.s-a.s;
+      case "name": return a.n.localeCompare(b.n,'zh-Hant');
+      default: return b.c-a.c;
+    }
+  });
+
+  document.getElementById('countline').textContent = `顯示 ${rows.length} / 85 個點子`;
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  if(rows.length===0){ grid.innerHTML=""; empty.style.display='block'; return; }
+  empty.style.display='none';
+
+  grid.innerHTML = rows.map(d=>{
+    const pct = Math.round(d.c/5*100);
+    const noteClass = d.note.includes('⚠️') ? 'note warn' : 'note';
+    const nameHtml = d.link ? `<a href="${d.link}" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--rose)">${d.n} →</a>` : d.n;
+    return `
+    <div class="idea ${d.t===0?'gray':''}">
+      <div class="name">${nameHtml}</div>
+      <div class="badges">
+        <span class="pill ${TIER_LABEL[d.t]}">${TIER_NAME[d.t]}</span>
+        <span class="status">${d.st}</span>
+      </div>
+      <div class="score">
+        <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+        <div class="val">${d.c.toFixed(1)}</div>
+      </div>
+      <div class="dims">
+        <span>🤖${d.a}</span><span>🪙${d.k}</span><span>💰${d.r}</span><span>✅${d.v}</span><span>⚡${d.s}</span>
+      </div>
+      <div class="${noteClass}">${d.note}</div>
+    </div>`;
+  }).join('');
+}
+
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    curTier = btn.dataset.tier;
+    render();
+  });
+});
+document.getElementById('q').addEventListener('input', e=>{ curQuery = e.target.value; render(); });
+document.getElementById('sortsel').addEventListener('change', e=>{ curSort = e.target.value; render(); });
+
+render();
+</script>
+</body>
+</html>
